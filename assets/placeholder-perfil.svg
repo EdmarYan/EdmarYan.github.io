@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Espaço reservado para foto de perfil de Edmar Yan">
+  <defs>
+    <pattern id="portrait-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#71717A" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="240" height="240" fill="#71717A" fill-opacity="0.06"/>
+  <rect width="240" height="240" fill="url(#portrait-grid)"/>
+  <circle cx="120" cy="92" r="34" fill="none" stroke="#71717A" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M62 186 C62 152 88 136 120 136 C152 136 178 152 178 186" fill="none" stroke="#71717A" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <rect x="20" y="196" width="200" height="24" rx="6" fill="#71717A" fill-opacity="0.12" stroke="#71717A" stroke-opacity="0.28"/>
+  <text x="120" y="212" text-anchor="middle" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="10">assets/foto-perfil.webp</text>
+</svg>

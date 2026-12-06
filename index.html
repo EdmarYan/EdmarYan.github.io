@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://edmaryan.github.io/" />
   <meta property="og:title" content="Edmar Yan Faria de Melo — Backend (Java/Python) · Dados" />
   <meta property="og:description" content="APIs REST em Java/Spring Boot e Python/FastAPI, modelagem relacional PostgreSQL/MySQL, SaaS multi-tenant em produção e base em Sustentação N3." />
-  <meta property="og:image" content="https://edmaryan.github.io/assets/og-cover.svg" />
+  <meta property="og:image" content="https://edmaryan.github.io/assets/foto-perfil.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Edmar Yan Faria de Melo — Backend (Java/Python) · Dados" />
   <meta name="twitter:description" content="Portfólio de engenharia: RevitaFisio, RMH Documentos, FisioteraHUB, FritoZ, PrepData e AI-Tutor." />
@@ -50,10 +50,10 @@
       </a>
 
       <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#projetos">Projetos</a>
-        <a href="#experiencia">Experiência</a>
-        <a href="#stack">Stack</a>
-        <a href="#contato">Contato</a>
+        <a href="#projetos" data-section="projetos">Projetos</a>
+        <a href="#experiencia" data-section="experiencia">Experiência</a>
+        <a href="#stack" data-section="stack">Stack</a>
+        <a href="#contato" data-section="contato">Contato</a>
       </nav>
 
       <button
@@ -73,28 +73,47 @@
     <!-- 1. Hero -->
     <section id="topo" class="hero section">
       <div class="container">
-        <div class="status-pill">
-          <span class="emerald-dot" aria-hidden="true"></span>
-          <span>Disponível para oportunidades · Brasília-DF / Remoto</span>
-        </div>
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="emerald-dot" aria-hidden="true"></span>
+              <span>Disponível para oportunidades · Brasília-DF / Remoto</span>
+            </div>
 
-        <h1 class="hero-name">Edmar Yan Faria de Melo</h1>
-        <p class="hero-headline">Backend (Java/Python) · Dados</p>
-        <p class="hero-summary">
-          Desenvolvo APIs REST seguras, modelagem relacional consistente e automações orientadas a dados — com base prática em Sustentação N3, requisitos e infraestrutura.
-        </p>
+            <h1 class="hero-name">Edmar Yan Faria de Melo</h1>
+            <p class="hero-headline">Backend (Java/Python) · Dados</p>
+            <p class="hero-summary">
+              Desenvolvo APIs REST seguras, modelagem relacional consistente e automações orientadas a dados — com base prática em Sustentação N3, requisitos e infraestrutura.
+            </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projetos">Ver Projetos</a>
-          <a class="btn btn-secondary" href="https://github.com/EdmarYan" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/edmar-yan-faria-de-melo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <button
-            type="button"
-            class="btn btn-secondary copy-email-btn"
-            data-email="Edmar.y.f.melo@gmail.com"
-          >
-            <span class="copy-label">Copiar e-mail</span>
-          </button>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projetos">Ver Projetos</a>
+              <a class="btn btn-secondary" href="https://github.com/EdmarYan" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/edmar-yan-faria-de-melo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <button
+                type="button"
+                class="btn btn-secondary copy-email-btn"
+                data-email="Edmar.y.f.melo@gmail.com"
+              >
+                <span class="copy-label">Copiar e-mail</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-photo-wrap">
+            <img
+              id="hero-avatar"
+              class="hero-photo"
+              src="./assets/foto-perfil.webp"
+              data-fallback="./assets/placeholder-perfil.svg"
+              width="240"
+              height="240"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              alt="Foto de perfil de Edmar Yan Faria de Melo, desenvolvedor backend em Brasília-DF"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -144,17 +163,35 @@
           </div>
         </div>
 
+        <div id="tech-filter-bar" class="tech-filter-bar" hidden>
+          <span class="tech-filter-info">
+            Filtrando por tecnologia: <strong id="tech-filter-name"></strong>
+            (<span id="tech-filter-count"></span>)
+          </span>
+          <button type="button" id="clear-tech-filter" class="tech-filter-clear">Limpar filtro ✕</button>
+        </div>
+
         <div class="projects-grid" id="projects-grid">
           <!-- Case 1: RevitaFisio -->
-          <article class="case-card" data-track="backend-java">
+          <article class="case-card" data-track="backend-java" data-project="revitafisio">
             <figure class="case-media">
-              <img
-                src="./assets/placeholder-revitafisio.svg"
-                alt="Espaço reservado para captura de tela do RevitaFisio (Swagger UI e agenda clínica)"
-                width="800"
-                height="450"
-                loading="lazy"
-              />
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-project="revitafisio"
+                aria-label="Abrir galeria de capturas do projeto RevitaFisio — Gestão Clínica de Fisioterapia"
+              >
+                <img
+                  src="./assets/placeholder-revitafisio.svg"
+                  data-slug="revitafisio"
+                  alt="Captura do projeto RevitaFisio — API REST de Gestão Clínica em Java e Spring Boot"
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="media-badge" aria-hidden="true">Ampliar</span>
+              </button>
             </figure>
             <div class="case-body">
               <div class="case-top">
@@ -162,20 +199,34 @@
                 <a class="case-link" href="https://github.com/EdmarYan/Sistema_Clinico_ETB_2025" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a>
               </div>
               <h3>RevitaFisio — Gestão Clínica de Fisioterapia</h3>
-              <dl class="case-spec">
-                <div>
-                  <dt>Problema</dt>
-                  <dd>Controle fragmentado de agendas por profissional, risco de conflito de horários e fichas clínicas sem padronização (Ortopedia, RPG e evolução por sessão).</dd>
-                </div>
-                <div>
-                  <dt>Arquitetura</dt>
-                  <dd>API REST modular por domínio em Java 21, Spring Boot 3.5, Spring Data JPA e Spring Security (JWT stateless + BCrypt + RBAC), com PostgreSQL, Flyway, OpenAPI/Swagger e Docker.</dd>
-                </div>
-                <div>
-                  <dt>Evidência</dt>
-                  <dd>15 tabelas base (+ tabela <code>refresh_tokens</code> na migration V3; 17 entidades JPA), 37 endpoints REST em 11 controllers e 15 testes automatizados (<code>@Test</code> JUnit 5/Mockito/MockMvc).</dd>
-                </div>
-              </dl>
+
+              <ul class="evidence-chips" aria-label="Números-chave do projeto">
+                <li>15 tabelas base</li>
+                <li>37 endpoints REST</li>
+                <li>15 testes</li>
+              </ul>
+
+              <details class="case-details">
+                <summary class="case-summary">
+                  <span>Ver arquitetura</span>
+                  <span class="summary-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <dl class="case-spec">
+                  <div>
+                    <dt>Problema</dt>
+                    <dd>Controle fragmentado de agendas por profissional, risco de conflito de horários e fichas clínicas sem padronização (Ortopedia, RPG e evolução por sessão).</dd>
+                  </div>
+                  <div>
+                    <dt>Arquitetura</dt>
+                    <dd>API REST modular por domínio em Java 21, Spring Boot 3.5, Spring Data JPA e Spring Security (JWT stateless + BCrypt + RBAC), com PostgreSQL, Flyway, OpenAPI/Swagger e Docker.</dd>
+                  </div>
+                  <div>
+                    <dt>Evidência</dt>
+                    <dd>15 tabelas base (+ tabela <code>refresh_tokens</code> na migration V3; 17 entidades JPA), 37 endpoints REST em 11 controllers e 15 testes automatizados (<code>@Test</code> JUnit 5/Mockito/MockMvc).</dd>
+                  </div>
+                </dl>
+              </details>
+
               <ul class="tag-list" aria-label="Tecnologias do projeto">
                 <li>Java 21</li>
                 <li>Spring Boot 3.5</li>
@@ -189,15 +240,25 @@
           </article>
 
           <!-- Case 2: RMH Gestão de Documentos -->
-          <article class="case-card" data-track="backend-java">
+          <article class="case-card" data-track="backend-java" data-project="rmh">
             <figure class="case-media">
-              <img
-                src="./assets/placeholder-rmh.svg"
-                alt="Espaço reservado para captura de tela do RMH Gestão de Documentos"
-                width="800"
-                height="450"
-                loading="lazy"
-              />
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-project="rmh"
+                aria-label="Abrir galeria de capturas do projeto RMH Gestão de Documentos"
+              >
+                <img
+                  src="./assets/placeholder-rmh.svg"
+                  data-slug="rmh"
+                  alt="Captura do projeto RMH Gestão de Documentos — API REST corporativa com Spring Boot e PostgreSQL"
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="media-badge" aria-hidden="true">Ampliar</span>
+              </button>
             </figure>
             <div class="case-body">
               <div class="case-top">
@@ -205,20 +266,34 @@
                 <a class="case-link" href="https://github.com/EdmarYan/gestao-documentos-rmh" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a>
               </div>
               <h3>RMH Gestão de Documentos</h3>
-              <dl class="case-spec">
-                <div>
-                  <dt>Problema</dt>
-                  <dd>Centralizar documentos jurídicos evitando sobrescrita de arquivos no servidor e preservando histórico de pareceres vinculados a cada documento.</dd>
-                </div>
-                <div>
-                  <dt>Arquitetura</dt>
-                  <dd>API REST em Java 21, Spring Boot 4.1, Spring Data JPA e PostgreSQL via Docker Compose, com upload <code>multipart/form-data</code> nomeado via UUID, download em streaming e configuração por variáveis de ambiente.</dd>
-                </div>
-                <div>
-                  <dt>Evidência</dt>
-                  <dd>2 entidades JPA (<code>Documento</code> e <code>Comentario</code>), 5 endpoints REST (CRUD de documentos, streaming <code>/{id}/arquivo</code> e pareceres) e teste de contexto.</dd>
-                </div>
-              </dl>
+
+              <ul class="evidence-chips" aria-label="Números-chave do projeto">
+                <li>2 entidades JPA</li>
+                <li>5 endpoints REST</li>
+                <li>teste de contexto</li>
+              </ul>
+
+              <details class="case-details">
+                <summary class="case-summary">
+                  <span>Ver arquitetura</span>
+                  <span class="summary-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <dl class="case-spec">
+                  <div>
+                    <dt>Problema</dt>
+                    <dd>Centralizar documentos jurídicos evitando sobrescrita de arquivos no servidor e preservando histórico de pareceres vinculados a cada documento.</dd>
+                  </div>
+                  <div>
+                    <dt>Arquitetura</dt>
+                    <dd>API REST em Java 21, Spring Boot 4.1, Spring Data JPA e PostgreSQL via Docker Compose, com upload <code>multipart/form-data</code> nomeado via UUID, download em streaming e configuração por variáveis de ambiente.</dd>
+                  </div>
+                  <div>
+                    <dt>Evidência</dt>
+                    <dd>2 entidades JPA (<code>Documento</code> e <code>Comentario</code>), 5 endpoints REST (CRUD de documentos, streaming <code>/{id}/arquivo</code> e pareceres) e teste de contexto.</dd>
+                  </div>
+                </dl>
+              </details>
+
               <ul class="tag-list" aria-label="Tecnologias do projeto">
                 <li>Java 21</li>
                 <li>Spring Boot 4.1</li>
@@ -230,15 +305,25 @@
           </article>
 
           <!-- Case 3: FisioteraHUB / Fisio+ -->
-          <article class="case-card" data-track="saas">
+          <article class="case-card" data-track="saas" data-project="fisioterahub">
             <figure class="case-media">
-              <img
-                src="./assets/placeholder-fisioterahub.svg"
-                alt="Espaço reservado para captura de tela da plataforma FisioteraHUB"
-                width="800"
-                height="450"
-                loading="lazy"
-              />
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-project="fisioterahub"
+                aria-label="Abrir galeria de capturas da plataforma FisioteraHUB / Fisio+"
+              >
+                <img
+                  src="./assets/placeholder-fisioterahub.svg"
+                  data-slug="fisioterahub"
+                  alt="Captura da plataforma FisioteraHUB / Fisio+ — SaaS Multi-tenant para clínicas em produção"
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="media-badge" aria-hidden="true">Ampliar</span>
+              </button>
             </figure>
             <div class="case-body">
               <div class="case-top">
@@ -249,20 +334,35 @@
                 <a class="case-link" href="https://www.fisioterahub.com/" target="_blank" rel="noopener noreferrer">Produto no ar ↗</a>
               </div>
               <h3>FisioteraHUB / Fisio+ (SaaS Multi-tenant)</h3>
-              <dl class="case-spec">
-                <div>
-                  <dt>Problema</dt>
-                  <dd>Clínicas precisam de gestão completa (agenda, prontuário, financeiro, convênios TISS/TUSS e comunicação) com isolamento seguro de dados por tenant.</dd>
-                </div>
-                <div>
-                  <dt>Arquitetura</dt>
-                  <dd>Plataforma SaaS multi-tenant B2B (repositório colaborativo privado) em Node.js, Express, TypeScript, Prisma ORM, PostgreSQL e React 18, com tokens duplos OWASP (cookie <code>HttpOnly</code>) e auditoria LGPD.</dd>
-                </div>
-                <div>
-                  <dt>Evidência</dt>
-                  <dd>47 modelos no schema Prisma, 158 rotas distribuídas em 17 módulos de domínio e 80 testes automatizados em 8 suítes (agenda, prontuário, financeiro, comunicação, WhatsApp e boleto).</dd>
-                </div>
-              </dl>
+
+              <ul class="evidence-chips" aria-label="Números-chave do projeto">
+                <li>47 modelos Prisma</li>
+                <li>158 rotas</li>
+                <li>17 módulos</li>
+                <li>80 testes</li>
+              </ul>
+
+              <details class="case-details">
+                <summary class="case-summary">
+                  <span>Ver arquitetura</span>
+                  <span class="summary-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <dl class="case-spec">
+                  <div>
+                    <dt>Problema</dt>
+                    <dd>Clínicas precisam de gestão completa (agenda, prontuário, financeiro, convênios TISS/TUSS e comunicação) com isolamento seguro de dados por tenant.</dd>
+                  </div>
+                  <div>
+                    <dt>Arquitetura</dt>
+                    <dd>Plataforma SaaS multi-tenant B2B (repositório colaborativo privado) em Node.js, Express, TypeScript, Prisma ORM, PostgreSQL e React 18, com tokens duplos OWASP (cookie <code>HttpOnly</code>) e auditoria LGPD.</dd>
+                  </div>
+                  <div>
+                    <dt>Evidência</dt>
+                    <dd>47 modelos no schema Prisma, 158 rotas distribuídas em 17 módulos de domínio e 80 testes automatizados em 8 suítes (agenda, prontuário, financeiro, comunicação, WhatsApp e boleto).</dd>
+                  </div>
+                </dl>
+              </details>
+
               <ul class="tag-list" aria-label="Tecnologias do projeto">
                 <li>SaaS Multi-tenant</li>
                 <li>TypeScript</li>
@@ -275,15 +375,25 @@
           </article>
 
           <!-- Case 4: FritoZ -->
-          <article class="case-card" data-track="dados-python">
+          <article class="case-card" data-track="dados-python" data-project="fritoz">
             <figure class="case-media">
-              <img
-                src="./assets/placeholder-fritoz.svg"
-                alt="Espaço reservado para captura de tela do FritoZ PDV e DRE"
-                width="800"
-                height="450"
-                loading="lazy"
-              />
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-project="fritoz"
+                aria-label="Abrir galeria de capturas do projeto FritoZ — Gestão Financeira, Estoque WAC e PDV"
+              >
+                <img
+                  src="./assets/placeholder-fritoz.svg"
+                  data-slug="fritoz"
+                  alt="Captura do projeto FritoZ — Sistema financeiro, controle de estoque WAC e PDV em FastAPI"
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="media-badge" aria-hidden="true">Ampliar</span>
+              </button>
             </figure>
             <div class="case-body">
               <div class="case-top">
@@ -291,20 +401,35 @@
                 <a class="case-link" href="https://github.com/EdmarYan/Fritoz" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a>
               </div>
               <h3>FritoZ — Gestão Financeira, Estoque WAC &amp; PDV</h3>
-              <dl class="case-spec">
-                <div>
-                  <dt>Problema</dt>
-                  <dd>Operação real sem visibilidade de margem líquida por canal, sem baixa automática de insumos por receita e sem controle de custo médio ponderado.</dd>
-                </div>
-                <div>
-                  <dt>Arquitetura</dt>
-                  <dd>API transacional em Python (FastAPI, SQLAlchemy, Pydantic) sobre PostgreSQL com Docker Compose e Caddy, baixa atômica com lock (<code>SELECT ... FOR UPDATE</code>), Custo Médio Ponderado (WAC), DRE e Curva ABC.</dd>
-                </div>
-                <div>
-                  <dt>Evidência</dt>
-                  <dd>9 tabelas SQLAlchemy, 4 migrations SQL, 46 endpoints HTTP em 8 routers + <code>main.py</code> e 12 testes automatizados (<code>test_frituz_backend.py</code>) cobrindo estoque, financeiro e segurança.</dd>
-                </div>
-              </dl>
+
+              <ul class="evidence-chips" aria-label="Números-chave do projeto">
+                <li>9 tabelas</li>
+                <li>4 migrations SQL</li>
+                <li>46 endpoints</li>
+                <li>12 testes</li>
+              </ul>
+
+              <details class="case-details">
+                <summary class="case-summary">
+                  <span>Ver arquitetura</span>
+                  <span class="summary-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <dl class="case-spec">
+                  <div>
+                    <dt>Problema</dt>
+                    <dd>Operação real sem visibilidade de margem líquida por canal, sem baixa automática de insumos por receita e sem controle de custo médio ponderado.</dd>
+                  </div>
+                  <div>
+                    <dt>Arquitetura</dt>
+                    <dd>API transacional em Python (FastAPI, SQLAlchemy, Pydantic) sobre PostgreSQL com Docker Compose e Caddy, baixa atômica com lock (<code>SELECT ... FOR UPDATE</code>), Custo Médio Ponderado (WAC), DRE e Curva ABC.</dd>
+                  </div>
+                  <div>
+                    <dt>Evidência</dt>
+                    <dd>9 tabelas SQLAlchemy, 4 migrations SQL, 46 endpoints HTTP em 8 routers + <code>main.py</code> e 12 testes automatizados (<code>test_frituz_backend.py</code>) cobrindo estoque, financeiro e segurança.</dd>
+                  </div>
+                </dl>
+              </details>
+
               <ul class="tag-list" aria-label="Tecnologias do projeto">
                 <li>Python</li>
                 <li>FastAPI</li>
@@ -316,15 +441,25 @@
           </article>
 
           <!-- Case 5: PrepData -->
-          <article class="case-card" data-track="dados-python">
+          <article class="case-card" data-track="dados-python" data-project="prepdata">
             <figure class="case-media">
-              <img
-                src="./assets/placeholder-prepdata.svg"
-                alt="Espaço reservado para diagrama ou notebook do PrepData"
-                width="800"
-                height="450"
-                loading="lazy"
-              />
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-project="prepdata"
+                aria-label="Abrir galeria de capturas do projeto PrepData — Árvore de Decisão e Motor SE/ENTÃO"
+              >
+                <img
+                  src="./assets/placeholder-prepdata.svg"
+                  data-slug="prepdata"
+                  alt="Captura do projeto PrepData — Árvore de Decisão Scikit-learn e motor de regras SE/ENTÃO"
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="media-badge" aria-hidden="true">Ampliar</span>
+              </button>
             </figure>
             <div class="case-body">
               <div class="case-top">
@@ -332,20 +467,35 @@
                 <a class="case-link" href="https://github.com/JaizaCarvalho/prepdata-sistema-especialista" target="_blank" rel="noopener noreferrer">Código (em dupla) ↗</a>
               </div>
               <h3>PrepData — Árvore de Decisão + Motor SE/ENTÃO</h3>
-              <dl class="case-spec">
-                <div>
-                  <dt>Problema</dt>
-                  <dd>Recomendar estratégias de pré-processamento e modelagem para datasets tabulares com explicação transparente e rastreável (trabalho acadêmico em dupla).</dd>
-                </div>
-                <div>
-                  <dt>Arquitetura</dt>
-                  <dd>Pipeline Python combinando <code>DecisionTreeClassifier</code> (Scikit-learn) sobre 4 métricas (linhas, % nulos, colunas categóricas, desbalanceamento) com motor simbólico em <code>regras.csv</code>.</dd>
-                </div>
-                <div>
-                  <dt>Evidência</dt>
-                  <dd>Dataset de 120 registros, 5 regras explicáveis, 12 testes locais no <code>motor.py</code>, 3 verificações <code>assert</code> no <code>main.py</code> e auditoria exaustiva das 27 combinações em <code>verificar_base.py</code>.</dd>
-                </div>
-              </dl>
+
+              <ul class="evidence-chips" aria-label="Números-chave do projeto">
+                <li>120 registros</li>
+                <li>5 regras</li>
+                <li>12 testes</li>
+                <li>27 combinações</li>
+              </ul>
+
+              <details class="case-details">
+                <summary class="case-summary">
+                  <span>Ver arquitetura</span>
+                  <span class="summary-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <dl class="case-spec">
+                  <div>
+                    <dt>Problema</dt>
+                    <dd>Recomendar estratégias de pré-processamento e modelagem para datasets tabulares com explicação transparente e rastreável (trabalho acadêmico em dupla).</dd>
+                  </div>
+                  <div>
+                    <dt>Arquitetura</dt>
+                    <dd>Pipeline Python combinando <code>DecisionTreeClassifier</code> (Scikit-learn) sobre 4 métricas (linhas, % nulos, colunas categóricas, desbalanceamento) com motor simbólico em <code>regras.csv</code>.</dd>
+                  </div>
+                  <div>
+                    <dt>Evidência</dt>
+                    <dd>Dataset de 120 registros, 5 regras explicáveis, 12 testes locais no <code>motor.py</code>, 3 verificações <code>assert</code> no <code>main.py</code> e auditoria exaustiva das 27 combinações em <code>verificar_base.py</code>.</dd>
+                  </div>
+                </dl>
+              </details>
+
               <ul class="tag-list" aria-label="Tecnologias do projeto">
                 <li>Python</li>
                 <li>Pandas</li>
@@ -356,15 +506,25 @@
           </article>
 
           <!-- Case 6: AI-Tutor -->
-          <article class="case-card" data-track="dados-python">
+          <article class="case-card" data-track="dados-python" data-project="ai-tutor">
             <figure class="case-media">
-              <img
-                src="./assets/placeholder-ai-tutor.svg"
-                alt="Espaço reservado para captura de fluxo do AI-Tutor e hooks"
-                width="800"
-                height="450"
-                loading="lazy"
-              />
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-project="ai-tutor"
+                aria-label="Abrir galeria de capturas do projeto AI-Tutor & AI Memory Ecosystem"
+              >
+                <img
+                  src="./assets/placeholder-ai-tutor.svg"
+                  data-slug="ai-tutor"
+                  alt="Captura do projeto AI-Tutor & AI Memory Ecosystem — Hooks JSON e políticas adaptativas"
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="media-badge" aria-hidden="true">Ampliar</span>
+              </button>
             </figure>
             <div class="case-body">
               <div class="case-top">
@@ -372,20 +532,34 @@
                 <a class="case-link" href="https://github.com/EdmarYan/AI-Tutor" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a>
               </div>
               <h3>AI-Tutor &amp; AI Memory Ecosystem</h3>
-              <dl class="case-spec">
-                <div>
-                  <dt>Problema</dt>
-                  <dd>Perda de contexto entre sessões de agentes de IA, varreduras cegas que desperdiçam tokens e ausência de políticas de estudo/segurança por repositório.</dd>
-                </div>
-                <div>
-                  <dt>Arquitetura</dt>
-                  <dd>Camada declarativa de governança (Bash, JSON Hooks, TOML e Agent Skills/Rules) conectada ao motor externo <code>ai-memory</code> (Rust, idealizado por Fábio Akita).</dd>
-                </div>
-                <div>
-                  <dt>Evidência</dt>
-                  <dd>4 eventos de ciclo de vida conectados em <code>hooks.json</code> (<code>PreInvocation</code>, <code>PreToolUse</code>, <code>PostToolUse</code>, <code>Stop</code>), 4 perfis <code>.ai-memory.toml</code> e política anti-loop <code>retrieval-adaptativo</code>.</dd>
-                </div>
-              </dl>
+
+              <ul class="evidence-chips" aria-label="Números-chave do projeto">
+                <li>4 eventos</li>
+                <li>4 perfis TOML</li>
+                <li>anti-loop</li>
+              </ul>
+
+              <details class="case-details">
+                <summary class="case-summary">
+                  <span>Ver arquitetura</span>
+                  <span class="summary-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <dl class="case-spec">
+                  <div>
+                    <dt>Problema</dt>
+                    <dd>Perda de contexto entre sessões de agentes de IA, varreduras cegas que desperdiçam tokens e ausência de políticas de estudo/segurança por repositório.</dd>
+                  </div>
+                  <div>
+                    <dt>Arquitetura</dt>
+                    <dd>Camada declarativa de governança (Bash, JSON Hooks, TOML e Agent Skills/Rules) conectada ao motor externo <code>ai-memory</code> (Rust, idealizado por Fábio Akita).</dd>
+                  </div>
+                  <div>
+                    <dt>Evidência</dt>
+                    <dd>4 eventos de ciclo de vida conectados em <code>hooks.json</code> (<code>PreInvocation</code>, <code>PreToolUse</code>, <code>PostToolUse</code>, <code>Stop</code>), 4 perfis <code>.ai-memory.toml</code> e política anti-loop <code>retrieval-adaptativo</code>.</dd>
+                  </div>
+                </dl>
+              </details>
+
               <ul class="tag-list" aria-label="Tecnologias do projeto">
                 <li>Bash</li>
                 <li>JSON Hooks</li>
@@ -463,12 +637,13 @@
             <span class="section-index">03 · COMPETÊNCIAS</span>
             <h2>Stack por Camada</h2>
           </div>
+          <p class="stack-hint">Clique em uma tecnologia em destaque para filtrar os projetos correspondentes.</p>
         </div>
 
-        <div class="stack-grid">
+        <div class="stack-grid" id="stack-grid">
           <div class="stack-card">
             <h3>Backend</h3>
-            <ul class="tag-list">
+            <ul class="tag-list stack-list">
               <li>Java 21</li>
               <li>Spring Boot</li>
               <li>Spring Data JPA</li>
@@ -484,7 +659,7 @@
 
           <div class="stack-card">
             <h3>Banco / SQL</h3>
-            <ul class="tag-list">
+            <ul class="tag-list stack-list">
               <li>PostgreSQL</li>
               <li>MySQL 8</li>
               <li>SQLite</li>
@@ -499,7 +674,7 @@
 
           <div class="stack-card">
             <h3>Dados / Python</h3>
-            <ul class="tag-list">
+            <ul class="tag-list stack-list">
               <li>Python 3</li>
               <li>FastAPI</li>
               <li>Pydantic</li>
@@ -512,7 +687,7 @@
 
           <div class="stack-card">
             <h3>Infra</h3>
-            <ul class="tag-list">
+            <ul class="tag-list stack-list">
               <li>Docker</li>
               <li>Docker Compose</li>
               <li>Caddy</li>
@@ -567,6 +742,61 @@
       <span>HTML · CSS · JS puro · GitHub Pages</span>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <span id="lightbox-counter" class="lightbox-counter">1/1</span>
+          <h2 id="lightbox-title" class="lightbox-title"></h2>
+        </div>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="lightbox-icon-btn"
+          aria-label="Fechar galeria"
+        >✕</button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button
+          type="button"
+          id="lightbox-prev"
+          class="lightbox-nav-btn"
+          aria-label="Imagem anterior"
+        >←</button>
+
+        <figure class="lightbox-figure">
+          <img
+            id="lightbox-img"
+            src="./assets/placeholder-revitafisio.svg"
+            width="800"
+            height="450"
+            alt=""
+          />
+          <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+        </figure>
+
+        <button
+          type="button"
+          id="lightbox-next"
+          class="lightbox-nav-btn"
+          aria-label="Próxima imagem"
+        >→</button>
+      </div>
+
+      <div id="lightbox-dots" class="lightbox-dots" role="tablist" aria-label="Selecionar imagem"></div>
+    </div>
+  </div>
 
   <div id="live-feedback" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 

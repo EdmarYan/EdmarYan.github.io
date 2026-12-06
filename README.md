@@ -15,57 +15,49 @@ EdmarYan.github.io/
 └── assets/
     ├── favicon.svg
     ├── og-cover.svg
+    ├── placeholder-perfil.svg
     ├── placeholder-revitafisio.svg
     ├── placeholder-rmh.svg
     ├── placeholder-fisioterahub.svg
     ├── placeholder-fritoz.svg
     ├── placeholder-prepdata.svg
-    └── placeholder-ai-tutor.svg
+    ├── placeholder-ai-tutor.svg
+    └── screenshots/          # adicione aqui as capturas <projeto>-<1..3>.webp
 ```
 
 ---
 
-## Substituindo os placeholders por prints/GIFs reais
+## Adicionando foto de perfil e capturas de tela
 
-Os cards de projeto usam SVGs provisórios em `assets/placeholder-*.svg`. Para adicionar capturas reais:
-
-1. Salve o print (`.png`/`.webp`) ou GIF (`.gif`) na pasta `assets/` (proporção recomendada `16:9`, largura `1200px` ou `800px`).
-2. Atualize o atributo `src` da tag `<img>` correspondente no `index.html` (ou substitua mantendo o mesmo nome, ajustando a extensão).
-3. Opcional: converta `assets/og-cover.svg` para PNG (`1200x630`) caso queira preview em redes sociais que não renderizam SVG em `og:image`.
+1. **Foto de perfil:** salve sua foto em `assets/foto-perfil.webp` (quadrada, recomendada `480x480` ou `240x240`, cor natural). Enquanto o arquivo não existir, a página exibe automaticamente `assets/placeholder-perfil.svg`.
+2. **Capturas dos projetos (1 a 3 por projeto):** salve em `assets/screenshots/` seguindo o padrão:
+   - `revitafisio-1.webp`, `revitafisio-2.webp`, `revitafisio-3.webp`
+   - `rmh-1.webp`, `rmh-2.webp`, `rmh-3.webp`
+   - `fisioterahub-1.webp`, `fisioterahub-2.webp`, `fisioterahub-3.webp`
+   - `fritoz-1.webp`, `fritoz-2.webp`, `fritoz-3.webp`
+   - `prepdata-1.webp`, `prepdata-2.webp`, `prepdata-3.webp`
+   - `ai-tutor-1.webp`, `ai-tutor-2.webp`, `ai-tutor-3.webp`
+3. O JavaScript detecta automaticamente as imagens existentes (de `-1.webp` até `-3.webp`), atualiza a miniatura do card e habilita a galeria no lightbox com setas, contador e navegação por teclado. Projetos sem capturas continuam exibindo seu placeholder SVG sem quebrar o layout.
 
 ---
 
 ## Deploy no GitHub Pages
 
-### 1. Criar o repositório no GitHub
-1. Acesse [github.com/new](https://github.com/new).
-2. Em **Repository name**, digite exatamente: `EdmarYan.github.io`
-3. Deixe como **Public** e **não** inicialize com README (o projeto local já contém um).
-
-### 2. Enviar os arquivos pelo Git
-No diretório do projeto:
+1. No repositório `EdmarYan/EdmarYan.github.io` em **Settings → Pages**, configure **Deploy from a branch** → **`main`** / **`/ (root)`**.
+2. Para atualizar após adicionar suas imagens:
 
 ```bash
-git init
-git branch -M main
 git add .
-git commit -m "feat: portfólio estático editorial monocromático"
-git remote add origin https://github.com/EdmarYan/EdmarYan.github.io.git
-git push -u origin main
+git commit -m "feat: evolui portfólio com foto, galeria e filtros interativos"
+git push origin main
 ```
 
 *(O arquivo `launcher.json` local já está ignorado no `.gitignore` para não subir ao repositório público.)*
 
-### 3. Ativar o GitHub Pages
-1. No repositório no GitHub, vá em **Settings → Pages**.
-2. Em **Build and deployment → Source**, selecione **Deploy from a branch**.
-3. Selecione a branch **`main`** e a pasta **`/ (root)`**, depois clique em **Save**.
-4. Em poucos minutos o site estará disponível em: **`https://edmaryan.github.io/`**
-
-### 4. Domínio personalizado opcional (GitHub Student Developer Pack)
+### Domínio personalizado opcional (GitHub Student Developer Pack)
 Caso ative um domínio gratuito pelo **GitHub Student Developer Pack** (ex.: `.me` na Namecheap ou `.tech`):
-1. Em **Settings → Pages → Custom domain**, informe seu domínio e clique em **Save** (o GitHub criará o arquivo `CNAME` automaticamente).
-2. No painel DNS do registrador, aponte os registros `A` para os IPs oficiais do GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) e o `CNAME` de `www` para `edmaryan.github.io`.
+1. Em **Settings → Pages → Custom domain**, informe seu domínio e clique em **Save**.
+2. No DNS do registrador, aponte os registros `A` para os IPs oficiais do GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) e o `CNAME` de `www` para `edmaryan.github.io`.
 3. Marque **Enforce HTTPS** após a propagação DNS.
 
 ---
